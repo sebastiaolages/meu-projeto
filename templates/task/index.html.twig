@@ -1,0 +1,110 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Lista de Tarefas{% endblock %}
+
+{% block body %}
+<div class="task-container">
+
+    {# Header com título e botões #}
+    <div class="row align-items-center mb-4">
+        <div class="col-md-6">
+            <div class="task-header">
+                <h1>📝 Minhas Tarefas</h1>
+                <p class="lead mb-0">Organiza as tuas tarefas de forma simples e eficiente</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="d-flex gap-2 justify-content-md-end">
+                <a href="{{ path('app_task', {'order': current_order == 'desc' ? 'asc' : 'desc'}) }}" 
+                   class="btn btn-outline-primary">
+                    {% if current_order == 'desc' %}⬆️ Crescente{% else %}⬇️ Decrescente{% endif %}
+                </a>
+                <a href="{{ path('app_task_new') }}" class="btn btn-success">➕ Nova Tarefa</a>
+            </div>
+        </div>
+    </div>
+
+    {# Formulário de pesquisa #}
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <form method="get" action="{{ path('app_task') }}" class="d-flex gap-2">
+                <input type="text" name="search" class="form-control" placeholder="Pesquisar por título..." 
+                       value="{{ search_title|default('') }}">
+                <button type="submit" class="btn btn-primary">🔍 Pesquisar</button>
+            </form>
+        </div>
+    </div>
+
+    {# Mensagem de pesquisa, se existir #}
+    {% if search_title is defined and search_title %}
+        <div class="mb-3">
+            <strong>Resultados da pesquisa para:</strong> "{{ search_title }}"
+        </div>
+    {% endif %}
+
+    {# Tabela de tarefas #}
+    <div class="task-table">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th class="text-center">Título</th>
+                    <th class="text-center">Descrição</th>
+                    <th class="text-center">Categoria</th>
+                    <th class="text-center">Data de Criação</th>
+                    <th class="text-center">Prazo</th>
+                    <th class="text-center">Estado</th>
+                    <th class="text-center">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for task in tasks %}
+                <tr>
+                    <td><strong>{{ task.title }}</strong></td>
+                    <td>{{ task.description|default('Sem descrição') }}</td>
+                    <td class="text-center">
+                        <span class="badge bg-secondary">{{ task.category|default('Geral') }}</span>
+                    </td>
+                    <td class="text-center">{{ task.createdAt|date('d/m/Y H:i') }}</td>
+                    <td class="text-center">
+                        {% if task.dueDate %}
+                            <span class="{% if date(task.dueDate) < date() %}text-danger{% endif %}">
+                                {{ task.dueDate|date('d/m/Y') }}
+                            </span>
+                        {% else %}
+                            <span class="text-muted">Sem prazo</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-center">
+                        {% if task.isCompleted %}
+                            <span class="task-status status-completed">✅ Concluída</span>
+                        {% else %}
+                            <span class="task-status status-pending">⏳ Pendente</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-center">
+                        <div class="task-actions">
+                            <a href="{{ path('app_task_edit', {'id': task.id}) }}" class="btn btn-task btn-edit">✏️</a>
+                            <a href="{{ path('app_task_delete', {'task': task.id}) }}" 
+                               class="btn btn-task btn-delete"
+                               onclick="return confirm('Tens a certeza?');">🗑️</a>
+                        </div>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="7">
+                        <div class="empty-state text-center">
+                            <div>📭</div>
+                            <h4>Nenhuma tarefa encontrada</h4>
+                            <p>Começa por criar a tua primeira tarefa!</p>
+                            <a href="{{ path('app_task_new') }}" class="btn btn-success mt-3">➕ Criar Primeira Tarefa</a>
+                        </div>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

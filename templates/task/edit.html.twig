@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Editar Tarefa - {{ task.title }}{% endblock %}
+
+{% block body %}
+<div class="task-container">
+    <div class="task-header">
+        <h1>✏️ Editar Tarefa</h1>
+        <p class="lead">A editar: <strong>{{ task.title }}</strong></p>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            {{ form_start(form) }}
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        {{ form_label(form.title) }}
+                        {{ form_widget(form.title) }}
+                        {{ form_errors(form.title) }}
+                    </div>
+                    
+                    <div class="col-md-12 mb-3">
+                        {{ form_label(form.description) }}
+                        {{ form_widget(form.description) }}
+                        {{ form_errors(form.description) }}
+                    </div>
+                    
+                    <div class="col-md-6 mb-3">
+                        {{ form_label(form.category) }}
+                        {{ form_widget(form.category) }}
+                        {{ form_errors(form.category) }}
+                    </div>
+                    
+                    <div class="col-md-6 mb-3">
+                        {{ form_label(form.dueDate) }}
+                        {{ form_widget(form.dueDate) }}
+                        {{ form_errors(form.dueDate) }}
+                    </div>
+
+                    <div class="col-md-12 mb-3">
+                        <div class="form-check">
+                            {{ form_widget(form.isCompleted) }}
+                            {{ form_label(form.isCompleted) }}
+                            {{ form_errors(form.isCompleted) }}
+                        </div>
+                    </div>
+                </div>
+                
+                {# BOTÕES FORA do form_row #}
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        💾 Guardar Alterações
+                    </button>
+                    <a href="{{ path('app_task') }}" class="btn btn-secondary">
+                        ↩️ Voltar à Lista
+                    </a>
+                </div>
+            {{ form_end(form) }}
+        </div>
+    </div>
+</div>
+{% endblock %}
