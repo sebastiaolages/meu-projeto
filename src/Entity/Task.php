@@ -38,6 +38,9 @@ class Task
     #[ORM\Column(type: 'datetime', nullable: true)]
     private ?\DateTimeInterface $dueDate = null;
 
+    #[ORM\ManyToOne]
+    private ?User $owner = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -106,6 +109,18 @@ class Task
     public function setDueDate(?\DateTimeInterface $dueDate): self
     {
         $this -> dueDate = $dueDate;
+        return $this;
+    }
+
+    public function getOwner(): ?User
+    {
+        return $this->owner;
+    }
+
+    public function setOwner(?User $owner): static
+    {
+        $this->owner = $owner;
+
         return $this;
     }
 

@@ -1,0 +1,60 @@
+{% extends 'base.html.twig' %}
+{% block title %}Entrar{% endblock %}
+
+{% block body %}
+<div class="container py-5" style="max-width: 480px;">
+  <div class="card shadow-sm">
+    <div class="card-body p-4">
+      <h1 class="h4 mb-3 text-center">Entrar</h1>
+
+      {% if error %}
+        <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+      {% endif %}
+
+      {% if app.user %}
+        <div class="alert alert-info">
+          Já estás autenticado como <strong>{{ app.user.userIdentifier }}</strong>.
+          <a class="ms-1" href="{{ path('app_logout') }}">Sair</a>
+        </div>
+      {% endif %}
+
+      <form method="post" novalidate>
+        <div class="mb-3">
+          <label for="inputEmail" class="form-label">Email</label>
+          <input type="email"
+                 id="inputEmail"
+                 name="email"
+                 class="form-control"
+                 value="{{ last_username }}"
+                 autocomplete="email"
+                 required autofocus>
+        </div>
+
+        <div class="mb-3">
+          <label for="inputPassword" class="form-label">Palavra-passe</label>
+          <input type="password"
+                 id="inputPassword"
+                 name="password"
+                 class="form-control"
+                 autocomplete="current-password"
+                 required>
+        </div>
+
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+        <div class="form-check mb-3">
+          <input class="form-check-input" type="checkbox" value="on" id="rememberMe" name="_remember_me">
+          <label class="form-check-label" for="rememberMe">Lembrar-me</label>
+        </div>
+
+        <button class="btn btn-primary w-100 mb-2" type="submit">Entrar</button>
+
+        <div class="text-center">
+          <small class="text-muted">Ainda não tens conta?</small>
+          <a href="{{ path('app_register') }}">Criar conta</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

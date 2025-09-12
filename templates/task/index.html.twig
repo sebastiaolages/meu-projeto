@@ -1,110 +1,102 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Lista de Tarefas{% endblock %}
+{% block title %}Minhas Tarefas{% endblock %}
 
 {% block body %}
-<div class="task-container">
-
-    {# Header com título e botões #}
-    <div class="row align-items-center mb-4">
-        <div class="col-md-6">
-            <div class="task-header">
-                <h1>📝 Minhas Tarefas</h1>
-                <p class="lead mb-0">Organiza as tuas tarefas de forma simples e eficiente</p>
-            </div>
+  <div class="card border-0 mb-4">
+    <div class="card-body p-4 p-md-5 hero-gradient rounded-3">
+      <div class="row align-items-center">
+        <div class="col-md-8 text-center text-md-start">
+          <h1 class="display-6 mb-1">Minhas Tarefas</h1>
+          <p class="mb-0 opacity-75">Organiza as tuas tarefas de forma simples e eficiente</p>
         </div>
-
-        <div class="col-md-6">
-            <div class="d-flex gap-2 justify-content-md-end">
-                <a href="{{ path('app_task', {'order': current_order == 'desc' ? 'asc' : 'desc'}) }}" 
-                   class="btn btn-outline-primary">
-                    {% if current_order == 'desc' %}⬆️ Crescente{% else %}⬇️ Decrescente{% endif %}
-                </a>
-                <a href="{{ path('app_task_new') }}" class="btn btn-success">➕ Nova Tarefa</a>
-            </div>
+        <div class="col-md-4 text-center text-md-end mt-3 mt-md-0">
+          <div class="btn-group">
+            <a href="{{ path('app_task', {'order': current_order == 'desc' ? 'asc' : 'desc', 'search': search_title }) }}"
+               class="btn btn-outline-light btn-sm">
+              {% if current_order == 'desc' %}⬆️ Crescente{% else %}⬇️ Decrescente{% endif %}
+            </a>
+            <a href="{{ path('app_task_new') }}" class="btn btn-light btn-sm text-primary fw-semibold">➕ Nova Tarefa</a>
+          </div>
         </div>
+      </div>
     </div>
+  </div>
 
-    {# Formulário de pesquisa #}
-    <div class="row mb-3">
-        <div class="col-md-6">
-            <form method="get" action="{{ path('app_task') }}" class="d-flex gap-2">
-                <input type="text" name="search" class="form-control" placeholder="Pesquisar por título..." 
-                       value="{{ search_title|default('') }}">
-                <button type="submit" class="btn btn-primary">🔍 Pesquisar</button>
-            </form>
-        </div>
+  <form method="get" action="{{ path('app_task') }}" class="mb-3">
+    <div class="input-group input-group-lg">
+      <input type="text" name="search" class="form-control"
+             placeholder="Pesquisar por título…" value="{{ search_title|default('') }}">
+      <button class="btn btn-primary" type="submit">🔍 Pesquisar</button>
     </div>
+  </form>
 
-    {# Mensagem de pesquisa, se existir #}
-    {% if search_title is defined and search_title %}
-        <div class="mb-3">
-            <strong>Resultados da pesquisa para:</strong> "{{ search_title }}"
-        </div>
-    {% endif %}
+  {% if search_title %}
+    <div class="mb-3 small text-muted">Resultados para: <strong>"{{ search_title }}"</strong></div>
+  {% endif %}
 
-    {# Tabela de tarefas #}
-    <div class="task-table">
-        <table class="table table-hover">
-            <thead>
-                <tr>
-                    <th class="text-center">Título</th>
-                    <th class="text-center">Descrição</th>
-                    <th class="text-center">Categoria</th>
-                    <th class="text-center">Data de Criação</th>
-                    <th class="text-center">Prazo</th>
-                    <th class="text-center">Estado</th>
-                    <th class="text-center">Ações</th>
-                </tr>
-            </thead>
-            <tbody>
-            {% for task in tasks %}
-                <tr>
-                    <td><strong>{{ task.title }}</strong></td>
-                    <td>{{ task.description|default('Sem descrição') }}</td>
-                    <td class="text-center">
-                        <span class="badge bg-secondary">{{ task.category|default('Geral') }}</span>
-                    </td>
-                    <td class="text-center">{{ task.createdAt|date('d/m/Y H:i') }}</td>
-                    <td class="text-center">
-                        {% if task.dueDate %}
-                            <span class="{% if date(task.dueDate) < date() %}text-danger{% endif %}">
-                                {{ task.dueDate|date('d/m/Y') }}
-                            </span>
-                        {% else %}
-                            <span class="text-muted">Sem prazo</span>
-                        {% endif %}
-                    </td>
-                    <td class="text-center">
-                        {% if task.isCompleted %}
-                            <span class="task-status status-completed">✅ Concluída</span>
-                        {% else %}
-                            <span class="task-status status-pending">⏳ Pendente</span>
-                        {% endif %}
-                    </td>
-                    <td class="text-center">
-                        <div class="task-actions">
-                            <a href="{{ path('app_task_edit', {'id': task.id}) }}" class="btn btn-task btn-edit">✏️</a>
-                            <a href="{{ path('app_task_delete', {'task': task.id}) }}" 
-                               class="btn btn-task btn-delete"
-                               onclick="return confirm('Tens a certeza?');">🗑️</a>
-                        </div>
-                    </td>
-                </tr>
-            {% else %}
-                <tr>
-                    <td colspan="7">
-                        <div class="empty-state text-center">
-                            <div>📭</div>
-                            <h4>Nenhuma tarefa encontrada</h4>
-                            <p>Começa por criar a tua primeira tarefa!</p>
-                            <a href="{{ path('app_task_new') }}" class="btn btn-success mt-3">➕ Criar Primeira Tarefa</a>
-                        </div>
-                    </td>
-                </tr>
-            {% endfor %}
-            </tbody>
-        </table>
+  <div class="card shadow-sm">
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Título</th>
+            <th>Descrição</th>
+            <th class="text-center">Categoria</th>
+            <th class="text-center">Criada</th>
+            <th class="text-center">Prazo</th>
+            <th class="text-center">Estado</th>
+            <th class="text-center">Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for task in tasks %}
+          <tr>
+            <td class="fw-semibold">{{ task.title }}</td>
+            <td class="text-muted">{{ task.description|default('—') }}</td>
+            <td class="text-center">
+              <span class="badge text-bg-secondary">{{ task.category|default('Geral') }}</span>
+            </td>
+            <td class="text-center">{{ task.createdAt|date('d/m/Y H:i') }}</td>
+            <td class="text-center">
+              {% if task.dueDate %}
+                <span class="{% if date(task.dueDate) < date() %}text-danger fw-semibold{% endif %}">
+                  {{ task.dueDate|date('d/m/Y') }}
+                </span>
+              {% else %}
+                <span class="text-muted">Sem prazo</span>
+              {% endif %}
+            </td>
+            <td class="text-center">
+              {% if task.isCompleted %}
+                <span class="badge rounded-pill text-bg-success">Concluída</span>
+              {% else %}
+                <span class="badge rounded-pill text-bg-warning">Pendente</span>
+              {% endif %}
+            </td>
+            <td class="text-center">
+              <div class="d-inline-flex gap-2">
+                <a href="{{ path('app_task_edit', {'id': task.id}) }}" class="btn btn-sm btn-primary">✏️</a>
+                <a href="{{ path('app_task_delete', {'task': task.id}) }}"
+                   class="btn btn-sm btn-danger"
+                   onclick="return confirm('Tens a certeza?');">🗑️</a>
+              </div>
+            </td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="7" class="p-5">
+              <div class="text-center py-4">
+                <div class="display-6 mb-2">📭</div>
+                <h4 class="mb-1">Nenhuma tarefa encontrada</h4>
+                <p class="text-muted mb-3">Começa por criar a tua primeira tarefa!</p>
+                <a href="{{ path('app_task_new') }}" class="btn btn-success btn-lg">➕ Criar Primeira Tarefa</a>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
     </div>
-</div>
+  </div>
 {% endblock %}

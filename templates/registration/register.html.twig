@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+{% block title %}Criar Conta{% endblock %}
+
+{% block body %}
+<div class="container py-5" style="max-width: 520px;">
+  <div class="card shadow-sm">
+    <div class="card-body p-4">
+      <h1 class="h4 mb-3 text-center">Criar Conta</h1>
+
+      {{ form_start(registrationForm) }}
+
+        <div class="mb-3">
+          {{ form_label(registrationForm.email, 'Email', {'label_attr': {'class': 'form-label'}}) }}
+          {{ form_widget(registrationForm.email, {'attr': {'class': 'form-control', 'autocomplete':'email'}}) }}
+          <div class="text-danger small">{{ form_errors(registrationForm.email) }}</div>
+        </div>
+
+        <div class="mb-3">
+          {{ form_label(registrationForm.plainPassword, 'Palavra-passe', {'label_attr': {'class': 'form-label'}}) }}
+          {{ form_widget(registrationForm.plainPassword, {'attr': {'class': 'form-control', 'autocomplete':'new-password'}}) }}
+          <div class="text-danger small">{{ form_errors(registrationForm.plainPassword) }}</div>
+        </div>
+
+        <div class="form-check mb-3">
+          {{ form_widget(registrationForm.agreeTerms, {'attr': {'class': 'form-check-input'}}) }}
+          {{ form_label(registrationForm.agreeTerms, 'Concordo com os termos', {'label_attr': {'class': 'form-check-label'}}) }}
+          <div class="text-danger small">{{ form_errors(registrationForm.agreeTerms) }}</div>
+        </div>
+
+        <button type="submit" class="btn btn-success w-100 mb-2">Criar conta</button>
+
+        <div class="text-center">
+          <small class="text-muted">Já tens conta?</small>
+          <a href="{{ path('app_login') }}">Entrar</a>
+        </div>
+
+      {{ form_end(registrationForm) }}
+    </div>
+  </div>
+</div>
+{% endblock %}
